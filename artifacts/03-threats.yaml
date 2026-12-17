@@ -1,0 +1,49 @@
+title: Schema Repository CI Threats
+metadata:
+  id: DEMO.THREAT
+  type: ThreatCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Failure modes that can affect the schema repository CI.
+  author:
+    id: sakshi1755
+    name: Sakshi Jadhav
+    type: Human
+  mapping-references:
+    - id: DEMO.CAP
+      title: Schema Repository CI Capabilities
+      version: 0.1.0
+
+groups:
+  - id: DEMO.THREAT.DRIFT
+    title: Drift
+    description: Artifacts and schemas slowly stop matching each other.
+  - id: DEMO.THREAT.BYPASS
+    title: Bypass
+    description: Checks that pass when they should not.
+
+threats:
+  - id: DEMO.THREAT.T01
+    title: Invalid artifact is merged
+    description: An artifact with a broken reference or missing field reaches the main branch because no check caught it.
+    group: DEMO.THREAT.BYPASS
+    capabilities:
+      - reference-id: DEMO.CAP
+        entries:
+          - reference-id: DEMO.CAP.C01
+  - id: DEMO.THREAT.T02
+    title: Validator silently stops rejecting
+    description: The validation step is misconfigured or skipped, so it passes everything, including invalid artifacts.
+    group: DEMO.THREAT.BYPASS
+    capabilities:
+      - reference-id: DEMO.CAP
+        entries:
+          - reference-id: DEMO.CAP.C02
+  - id: DEMO.THREAT.T03
+    title: Schema version drift
+    description: Artifacts follow different or unstated schema versions, so a schema change breaks them without anyone noticing.
+    group: DEMO.THREAT.DRIFT
+    capabilities:
+      - reference-id: DEMO.CAP
+        entries:
+          - reference-id: DEMO.CAP.C01
