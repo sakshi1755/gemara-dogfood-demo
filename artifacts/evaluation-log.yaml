@@ -1,0 +1,77 @@
+metadata:
+  id: DEMO.EVALLOG
+  type: EvaluationLog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Results of the DEMO.CTL checks, produced by scripts/evaluate.sh.
+  author:
+    id: evaluate-sh
+    name: scripts/evaluate.sh
+    type: Software
+  mapping-references:
+    - id: DEMO.CTL
+      title: Schema Repository CI Controls
+      version: 0.1.0
+result: Passed
+target:
+  id: gemara-dogfood-demo
+  name: gemara-dogfood-demo repository
+  type: Software
+evaluations:
+  - name: "Validate every artifact against its schema"
+    result: Passed
+    message: "All 5 artifacts are valid."
+    control:
+      reference-id: DEMO.CTL
+      entry-id: DEMO.CTL.C01
+    assessment-logs:
+      - requirement:
+          reference-id: DEMO.CTL
+          entry-id: DEMO.CTL.C01.AR01
+        description: "Every artifact must pass cue vet against its Gemara definition."
+        result: Passed
+        message: "All 5 artifacts are valid."
+        applicability: ["main-branch"]
+        steps:
+          - "scripts/evaluate.sh: cue vet each artifact"
+        steps-executed: 1
+        start: 2026-12-17T18:52:16Z
+        end: 2026-12-17T18:52:20Z
+  - name: "Prove the validator rejects bad input"
+    result: Passed
+    message: "The known-bad fixture was rejected as expected."
+    control:
+      reference-id: DEMO.CTL
+      entry-id: DEMO.CTL.C02
+    assessment-logs:
+      - requirement:
+          reference-id: DEMO.CTL
+          entry-id: DEMO.CTL.C02.AR01
+        description: "The known-bad fixture must fail cue vet."
+        result: Passed
+        message: "The known-bad fixture was rejected as expected."
+        applicability: ["main-branch"]
+        steps:
+          - "scripts/evaluate.sh: cue vet the bad fixture and expect failure"
+        steps-executed: 1
+        start: 2026-12-17T18:52:21Z
+        end: 2026-12-17T18:52:21Z
+  - name: "Pin the schema version"
+    result: Passed
+    message: "Every artifact declares gemara-version 1.6.0."
+    control:
+      reference-id: DEMO.CTL
+      entry-id: DEMO.CTL.C03
+    assessment-logs:
+      - requirement:
+          reference-id: DEMO.CTL
+          entry-id: DEMO.CTL.C03.AR01
+        description: "Every artifact must declare the validator's gemara-version."
+        result: Passed
+        message: "Every artifact declares gemara-version 1.6.0."
+        applicability: ["main-branch"]
+        steps:
+          - "scripts/evaluate.sh: grep gemara-version in each artifact"
+        steps-executed: 1
+        start: 2026-12-17T18:52:21Z
+        end: 2026-12-17T18:52:21Z
