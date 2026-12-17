@@ -1,0 +1,80 @@
+title: Schema Repository CI Controls
+metadata:
+  id: DEMO.CTL
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: CI checks for a Gemara-style schema repository.
+  author:
+    id: sakshi1755
+    name: Sakshi Jadhav
+    type: Human
+  applicability-groups:
+    - id: main-branch
+      title: Main branch
+      description: Every change that is proposed for or merged into the main branch.
+  mapping-references:
+    - id: DEMO.GUIDE
+      title: Schema Repository CI Objectives
+      version: 0.1.0
+    - id: DEMO.THREAT
+      title: Schema Repository CI Threats
+      version: 0.1.0
+
+groups:
+  - id: DEMO.CTL.CI
+    title: Continuous integration checks
+    description: Checks that run automatically on every change.
+
+controls:
+  - id: DEMO.CTL.C01
+    title: Validate every artifact against its schema
+    objective: |
+      Stop invalid artifacts from reaching the main branch.
+    group: DEMO.CTL.CI
+    guidelines:
+      - reference-id: DEMO.GUIDE
+        entries:
+          - reference-id: DEMO.GUIDE.G01
+    threats:
+      - reference-id: DEMO.THREAT
+        entries:
+          - reference-id: DEMO.THREAT.T01
+    assessment-requirements:
+      - id: DEMO.CTL.C01.AR01
+        text: Every artifact in the artifacts folder MUST pass cue vet against its Gemara schema definition.
+        applicability: ["main-branch"]
+  - id: DEMO.CTL.C02
+    title: Prove the validator rejects bad input
+    objective: |
+      Make sure the validation step cannot pass everything by mistake.
+    group: DEMO.CTL.CI
+    guidelines:
+      - reference-id: DEMO.GUIDE
+        entries:
+          - reference-id: DEMO.GUIDE.G02
+    threats:
+      - reference-id: DEMO.THREAT
+        entries:
+          - reference-id: DEMO.THREAT.T02
+    assessment-requirements:
+      - id: DEMO.CTL.C02.AR01
+        text: The known-bad fixture MUST fail cue vet. If it passes, the check MUST fail.
+        applicability: ["main-branch"]
+  - id: DEMO.CTL.C03
+    title: Pin the schema version
+    objective: |
+      Make schema version drift visible and reviewable.
+    group: DEMO.CTL.CI
+    guidelines:
+      - reference-id: DEMO.GUIDE
+        entries:
+          - reference-id: DEMO.GUIDE.G03
+    threats:
+      - reference-id: DEMO.THREAT
+        entries:
+          - reference-id: DEMO.THREAT.T03
+    assessment-requirements:
+      - id: DEMO.CTL.C03.AR01
+        text: Every artifact MUST declare the same gemara-version as the version used by the validator.
+        applicability: ["main-branch"]
