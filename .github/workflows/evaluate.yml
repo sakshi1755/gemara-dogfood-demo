@@ -16,7 +16,9 @@ jobs:
         with:
           go-version: "1.25"
       - name: Install CUE
-        run: go install cuelang.org/go/cmd/cue@v0.15.4
+        uses: cue-lang/setup-cue@v2
+        with:
+          version: "v0.15.4"
       - name: Run controls and write evaluation log
         run: bash scripts/evaluate.sh
       - name: Keep the evaluation log
