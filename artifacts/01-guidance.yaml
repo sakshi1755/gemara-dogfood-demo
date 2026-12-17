@@ -1,0 +1,35 @@
+title: Schema Repository CI Objectives
+metadata:
+  id: DEMO.GUIDE
+  type: GuidanceCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Objectives for the CI of a Gemara-style schema repository, written as a dogfooding exercise.
+  author:
+    id: sakshi1755
+    name: Sakshi Jadhav
+    type: Human
+
+type: Best Practice
+
+groups:
+  - id: DEMO.GUIDE.QUALITY
+    title: Artifact quality
+    description: Objectives that keep published artifacts correct and trustworthy.
+
+guidelines:
+  - id: DEMO.GUIDE.G01
+    title: Artifacts always validate
+    objective: |
+      Every published artifact is valid against the schema version it claims.
+    group: DEMO.GUIDE.QUALITY
+  - id: DEMO.GUIDE.G02
+    title: The validator itself is trusted
+    objective: |
+      A broken validator cannot silently let invalid artifacts through.
+    group: DEMO.GUIDE.QUALITY
+  - id: DEMO.GUIDE.G03
+    title: Schema versions are explicit
+    objective: |
+      Every artifact states the schema version it follows, so drift is visible.
+    group: DEMO.GUIDE.QUALITY
