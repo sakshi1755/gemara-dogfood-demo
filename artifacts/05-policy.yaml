@@ -1,0 +1,55 @@
+title: Schema Repository CI Policy
+metadata:
+  id: DEMO.POLICY
+  type: Policy
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Adopts the schema repository CI controls for the main branch.
+  author:
+    id: sakshi1755
+    name: Sakshi Jadhav
+    type: Human
+  mapping-references:
+    - id: DEMO.CTL
+      title: Schema Repository CI Controls
+      version: 0.1.0
+
+contacts:
+  responsible:
+    - name: Sakshi Jadhav
+      affiliation: gemara-dogfood-demo
+  accountable:
+    - name: Sakshi Jadhav
+      affiliation: gemara-dogfood-demo
+  consulted:
+    - name: Gemara maintainers
+      affiliation: OpenSSF
+  informed:
+    - name: Contributors
+      affiliation: gemara-dogfood-demo
+
+scope:
+  in:
+    technologies:
+      - GitHub Actions
+      - CUE
+      - YAML artifacts
+
+imports:
+  catalogs:
+    - reference-id: DEMO.CTL
+
+adherence:
+  evaluation-methods:
+    - id: EV-CI-01
+      type: Behavioral
+      mode: Automated
+      required: true
+      description: Run scripts/evaluate.sh in GitHub Actions on every push and pull request.
+  enforcement-methods:
+    - id: EM-CI-01
+      type: Gate
+      mode: Automated
+      required: true
+      description: A failing evaluation fails the workflow, which blocks the merge.
+  non-compliance: A change that fails any check MUST NOT be merged until it is fixed.
