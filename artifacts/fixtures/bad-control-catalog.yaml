@@ -1,0 +1,31 @@
+title: Deliberately Broken Catalog
+metadata:
+  id: DEMO.BAD
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: A control that points at a group which does not exist. This file MUST fail validation.
+  author:
+    id: sakshi1755
+    name: Sakshi Jadhav
+    type: Human
+  applicability-groups:
+    - id: main-branch
+      title: Main branch
+      description: Every change.
+
+groups:
+  - id: DEMO.BAD.REAL
+    title: Real group
+    description: The only group that exists.
+
+controls:
+  - id: DEMO.BAD.C01
+    title: Points at a missing group
+    objective: |
+      Demonstrate a validation failure.
+    group: DEMO.BAD.MISSING
+    assessment-requirements:
+      - id: DEMO.BAD.C01.AR01
+        text: This MUST fail validation.
+        applicability: ["main-branch"]
