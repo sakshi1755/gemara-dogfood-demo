@@ -1,0 +1,30 @@
+title: Schema Repository CI Capabilities
+metadata:
+  id: DEMO.CAP
+  type: CapabilityCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Features the schema repository CI provides.
+  author:
+    id: sakshi1755
+    name: Sakshi Jadhav
+    type: Human
+
+groups:
+  - id: DEMO.CAP.PIPELINE
+    title: Validation pipeline
+    description: What the CI pipeline is able to do.
+
+capabilities:
+  - id: DEMO.CAP.C01
+    title: Schema validation
+    description: Checks every artifact against its Gemara schema definition using CUE.
+    group: DEMO.CAP.PIPELINE
+  - id: DEMO.CAP.C02
+    title: Negative testing
+    description: Runs known-bad fixtures to prove that the validator rejects invalid artifacts.
+    group: DEMO.CAP.PIPELINE
+  - id: DEMO.CAP.C03
+    title: Evaluation reporting
+    description: Records check results as a Gemara evaluation log.
+    group: DEMO.CAP.PIPELINE
